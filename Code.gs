@@ -7,7 +7,7 @@
  *   From Name | To Name | Description | Quantity | Unit Price | Tax % |
  *   Currency  | Language | PDF Link
  *
- * An API key is optional (JSON totals & PDF links work without one). Set a free
+ * JSON totals work without a key; PDF links, UBL, and QR require a free key. Set a free
  * key from https://invovate.com/auth via the Invovate menu for direct output.
  */
 
@@ -29,7 +29,7 @@ function invovateSetApiKey() {
   var res = ui.prompt(
     'Invovate API key',
     'Paste your free key (starts with inv_) from https://invovate.com/auth. ' +
-    'Leave blank to clear. Optional — PDF links work without a key.',
+    'Leave blank to clear. Required for PDF links/UBL/QR; JSON totals work without a key.',
     ui.ButtonSet.OK_CANCEL
   );
   if (res.getSelectedButton() !== ui.Button.OK) return;
